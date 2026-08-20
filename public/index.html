@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Orbit — Project Management</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#" class="brand">ORBIT</a>
+      <div id="top"></div>
+    </header>
+    <main>
+      <section id="welcome">
+        <p>Teamwork, organised</p>
+        <h1>Make progress<br />visible.</h1>
+        <button class="primary" onclick="auth(true)">Create account</button
+        ><button class="secondary" onclick="auth(false)">Sign in</button>
+      </section>
+      <section id="app" hidden>
+        <aside>
+          <div id="user"></div>
+          <button class="primary wide" onclick="newProject()">
+            + New project
+          </button>
+          <h3>Your projects</h3>
+          <div id="projectList"></div>
+        </aside>
+        <section id="board">
+          <div class="empty">
+            <h2>Select a project</h2>
+            <p>Create a project to start collaborating.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <dialog id="authModal">
+      <button class="close">×</button>
+      <h2 id="authHeading"></h2>
+      <form id="authForm">
+        <input id="name" placeholder="Full name" required /><input
+          id="email"
+          type="email"
+          placeholder="Email"
+          required
+        /><input
+          id="password"
+          type="password"
+          placeholder="Password"
+          required
+        /><button class="primary">Continue</button>
+      </form>
+    </dialog>
+    <dialog id="projectModal">
+      <button class="close">×</button>
+      <h2>New project</h2>
+      <form id="projectForm">
+        <input id="projectName" placeholder="Project name" required /><textarea
+          id="projectDescription"
+          placeholder="Short description"
+        ></textarea
+        ><button class="primary">Create project</button>
+      </form>
+    </dialog>
+    <dialog id="taskModal">
+      <button class="close">×</button>
+      <h2 id="taskHeading">New task</h2>
+      <form id="taskForm">
+        <input id="taskTitle" placeholder="Task title" required /><textarea
+          id="taskDescription"
+          placeholder="Description"
+        ></textarea
+        ><select id="taskAssignee">
+          <option value="">Unassigned</option></select
+        ><select id="taskStatus">
+          <option value="todo">To do</option>
+          <option value="doing">In progress</option>
+          <option value="done">Done</option></select
+        ><button class="primary">Save task</button>
+      </form>
+    </dialog>
+    <dialog id="commentModal">
+      <button class="close">×</button>
+      <h2 id="commentTitle">Task</h2>
+      <div id="comments"></div>
+      <form id="commentForm">
+        <input id="commentText" placeholder="Write a comment" required /><button
+          class="primary"
+        >
+          Send
+        </button>
+      </form>
+    </dialog>
+    <div id="toast"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
